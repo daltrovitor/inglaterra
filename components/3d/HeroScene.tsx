@@ -5,7 +5,6 @@ import { Suspense, useRef, useEffect } from "react";
 import { SoccerBall } from "./Ball";
 import { Lights } from "./Lights";
 import { EnergyParticles } from "./Particles";
-import { Environment } from "@react-three/drei";
 import * as THREE from "three";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -20,20 +19,32 @@ function SceneContent() {
         const t = state.clock.getElapsedTime();
         const scroll = window.scrollY / (document.body.scrollHeight - window.innerHeight);
 
-        // Cinematic camera orbit
-        state.camera.position.x = Math.sin(t * 0.2) * 8 + (scroll * 15);
-        state.camera.position.y = Math.cos(t * 0.3) * 4 - (scroll * 10);
-        state.camera.position.z = THREE.MathUtils.lerp(state.camera.position.z, 28 - (scroll * 20), 0.02);
+        // Immerse the camera deep into the scene based on scroll
+        // Starts at z=30, pushes all the way to z=-50 throughout the scroll
+        state.camera.position.x = Math.sin(t * 0.1) * 4 + scroll * 15;
+        state.camera.position.y = Math.cos(t * 0.15) * 2 - scroll * 10;
+        state.camera.position.z = THREE.MathUtils.lerp(30, -60, scroll); // Dramatic depth plunge
 
-        state.camera.lookAt(new THREE.Vector3(scroll * 5, -scroll * 5, 0));
+        // Look around dynamically
+        const lookX = Math.sin(t * 0.2) * 5 + scroll * 10;
+        const lookY = Math.cos(t * 0.2) * 5 - scroll * 5;
+        state.camera.lookAt(new THREE.Vector3(lookX, lookY, -scroll * 40));
     });
 
     return (
         <group ref={groupRef}>
+            <fog attach="fog" args={["#040B16", 10, 50]} />
             <Lights />
+
+            {/* Main centerpiece ball */}
             <SoccerBall />
-            <EnergyParticles count={3000} />
-            <Environment preset="night" />
+
+            {/* Background duplicate balls floating in the abyss */}
+            <SoccerBall offset={[-20, 15, -30]} scale={0.5} spinSpeed={0.01} />
+            <SoccerBall offset={[25, -10, -50]} scale={0.8} spinSpeed={-0.005} />
+            <SoccerBall offset={[-10, -20, -70]} scale={1.2} spinSpeed={0.02} />
+
+            <EnergyParticles count={4000} />
         </group>
     );
 }
@@ -50,47 +61,32 @@ export default function GlobalScene({ isReplaying, onReplayFinished, onLoadCompl
     useEffect(() => {
         gsap.to(containerRef.current, {
             opacity: 1,
-            duration: 3,
+            duration: 4,
             ease: "power2.inOut",
-        });
-
-        gsap.to(".bg-image-layer", {
-            opacity: 0.0,
-            ease: "none",
-            scrollTrigger: {
-                trigger: "body",
-                start: "top top",
-                end: "50% center",
-                scrub: true
-            }
         });
     }, []);
 
     return (
-        <div ref={containerRef} className="fixed inset-0 w-full h-screen bg-de-dark opacity-0 z-0 pointer-events-none overflow-hidden">
+        <div ref={containerRef} className="fixed inset-0 w-full h-screen bg-[#040B16] opacity-0 z-0 pointer-events-none overflow-hidden">
             <Loader isReplaying={isReplaying} onReplayFinished={onReplayFinished} onLoadComplete={onLoadComplete} />
 
-            {/* Cinematic Vignette */}
             <div className="cinematic-vignette" />
 
-            {/* Background layer */}
-            <div className="bg-image-layer absolute inset-0 z-0 pointer-events-none transition-opacity duration-1000">
-                <div className="absolute inset-0 bg-de-steel opacity-15 mix-blend-color" />
-                <div className="absolute inset-0 bg-gradient-to-b from-de-dark/50 via-transparent to-de-dark" />
-            </div>
-
-            <div className="absolute inset-0 z-20">
+            <div className="absolute inset-0 z-20 mix-blend-screen">
                 <Canvas
                     shadows
-                    dpr={[1, 2.5]}
-                    camera={{ position: [0, 0, 30], fov: 40 }}
-                    gl={{ alpha: true, antialias: true, toneMappingExposure: 1.2 }}
+                    dpr={[1, 2]}
+                    camera={{ position: [0, 0, 30], fov: 45 }}
+                    gl={{ alpha: true, antialias: true, toneMappingExposure: 1.5 }}
                 >
                     <Suspense fallback={null}>
                         <SceneContent />
                     </Suspense>
                 </Canvas>
             </div>
+
+            {/* Heavy grain to make it look like 35mm film */}
+            <div className="noise-bg opacity-[0.04]" />
         </div>
     );
 }

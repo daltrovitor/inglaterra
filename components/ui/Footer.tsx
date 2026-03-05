@@ -8,22 +8,22 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function FinalFooter() {
     const containerRef = useRef<HTMLDivElement>(null);
-    const textRef = useRef<HTMLDivElement>(null);
+    const textRef = useRef<HTMLHeadingElement>(null);
 
     useEffect(() => {
         const ctx = gsap.context(() => {
             gsap.fromTo(
                 textRef.current,
-                { scale: 0.8, opacity: 0, y: 50 },
+                { opacity: 0, scale: 0.8, y: 100 },
                 {
-                    scale: 1,
                     opacity: 1,
+                    scale: 1,
                     y: 0,
-                    duration: 1.5,
+                    duration: 2,
                     ease: "expo.out",
                     scrollTrigger: {
                         trigger: containerRef.current,
-                        start: "top 75%",
+                        start: "top 60%",
                     },
                 }
             );
@@ -32,47 +32,40 @@ export default function FinalFooter() {
     }, []);
 
     return (
-        <footer ref={containerRef} className="w-full relative py-32 mt-32 bg-de-black overflow-hidden pointer-events-auto border-t-[16px] border-de-white">
+        <footer ref={containerRef} className="w-full relative py-64 mt-32 overflow-hidden pointer-events-auto mix-blend-difference-text pb-0">
 
-            {/* Background Flag */}
-            <div className="absolute inset-0 z-0 flex flex-col opacity-20 pointer-events-none">
-                <div className="flex-1 bg-de-black" />
-                <div className="flex-1 bg-de-red" />
-                <div className="flex-1 bg-de-gold" />
-            </div>
+            {/* Huge gradient fade out */}
+            <div className="absolute top-0 w-full h-full bg-gradient-to-t from-[#040B16] flex items-end opacity-90 pointer-events-none" />
 
-            <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-12 flex flex-col items-center justify-center text-center">
+            <div className="relative z-10 w-full flex flex-col items-center justify-center text-center pb-32">
 
-                <div ref={textRef} className="bg-de-white border-[8px] border-de-black p-8 md:p-16 hard-shadow-gold">
-                    <h2 className="text-6xl md:text-[8rem] font-black uppercase text-de-black leading-none mb-6">
-                        DIE<br />MANNSCHAFT
-                    </h2>
-                    <div className="h-[4px] bg-de-red w-full my-8" />
-                    <p className="text-2xl md:text-4xl font-black text-de-black uppercase tracking-widest">
-                        A FORÇA NUNCA MORRE
-                    </p>
-                </div>
+                <h2 ref={textRef} className="text-[12vw] font-black uppercase text-outline-massive leading-[0.8] mb-16 glow-text-gold hover-ghost cursor-default">
+                    WEMBLEY<br />
+                    <span className="text-[14vw] text-eng-red opacity-80 glow-text-red">CALLS</span>
+                </h2>
 
-                <div className="mt-20 w-fit">
-                    <button
-                        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                        className="bg-de-red px-12 py-6 text-de-white font-black text-2xl uppercase border-4 border-de-black hard-shadow hover:-translate-y-2 transition-transform duration-300"
-                    >
+                <button
+                    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                    className="relative group mt-16 px-16 py-6 overflow-hidden rounded-full border border-eng-white/20 hover:border-eng-gold/80 transition-all duration-500 hover:scale-105"
+                >
+                    <div className="absolute inset-0 bg-eng-gold/10 transform rotate-45 translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-out z-0" />
+                    <span className="relative z-10 text-xl font-light tracking-[0.4em] uppercase text-eng-white group-hover:text-eng-gold transition-colors duration-500 shadow-[0_4px_30px_rgba(201,169,78,0)] group-hover:shadow-[0_4px_30px_rgba(201,169,78,0.5)]">
                         VOLTAR AO INÍCIO
-                    </button>
-                </div>
-
+                    </span>
+                </button>
             </div>
 
-            {/* Footer bar */}
-            <div className="absolute bottom-0 w-full bg-de-black border-t-4 border-de-white p-4 flex justify-between items-center z-10">
-                <span className="text-de-white font-bold tracking-widest uppercase">© {new Date().getFullYear()} DFB</span>
-                <div className="flex gap-2">
-                    <div className="w-4 h-4 bg-de-black border-2 border-de-white" />
-                    <div className="w-4 h-4 bg-de-red" />
-                    <div className="w-4 h-4 bg-de-gold" />
+            {/* Footer bottom bar */}
+            <div className="relative w-full border-t border-eng-white/10 py-8 px-12 flex justify-between items-center z-10 flex-col md:flex-row gap-8 bg-[#040B16]/80 backdrop-blur-3xl">
+                <span className="text-eng-white/40 text-sm tracking-[0.5em] uppercase font-light">© {new Date().getFullYear()} FA</span>
+
+                <div className="flex gap-6 items-center">
+                    <div className="w-2 h-2 rounded-full bg-eng-white/20" />
+                    <div className="w-2 h-2 rounded-full bg-eng-red/60 animate-pulse" />
+                    <div className="w-2 h-2 rounded-full bg-eng-gold/80" />
                 </div>
-                <span className="text-de-white font-bold tracking-widest uppercase">PRECISÃO</span>
+
+                <span className="text-eng-white/40 text-sm tracking-[0.5em] uppercase font-light">LIONS</span>
             </div>
         </footer>
     );

@@ -7,10 +7,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const Data = [
-    { val: "4", label: "Copas do Mundo" },
-    { val: "3", label: "Eurocopas" },
-    { val: "8", label: "Finais de Copa" },
-    { val: "135", label: "Gols em Mundiais" },
+    { val: "1", label: "Copa" },
+    { val: "2", label: "Finais Euro" },
+    { val: "116", label: "Estádios" },
 ];
 
 export default function Statistics() {
@@ -22,15 +21,18 @@ export default function Statistics() {
             nums.forEach((num: any) => {
                 gsap.fromTo(
                     num,
-                    { textContent: "0" },
+                    { textContent: "0", opacity: 0, scale: 0.5 },
                     {
                         textContent: num.getAttribute("data-target"),
-                        duration: 2,
-                        ease: "circ.out",
+                        opacity: 1,
+                        scale: 1,
+                        duration: 3,
+                        ease: "expo.out",
                         snap: { textContent: 1 },
                         scrollTrigger: {
                             trigger: num,
-                            start: "top 80%",
+                            start: "top 85%",
+                            scrub: 2,
                         },
                     }
                 );
@@ -40,28 +42,36 @@ export default function Statistics() {
     }, []);
 
     return (
-        <div ref={containerRef} className="w-full bg-de-red py-32 pointer-events-auto border-y-[12px] border-de-white relative overflow-hidden z-20">
+        <div ref={containerRef} className="w-full relative py-64 pointer-events-none mix-blend-difference-text z-20">
 
-            {/* Background oversized text */}
-            <h2 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[40vw] font-black text-de-black opacity-10 uppercase whitespace-nowrap select-none pointer-events-none tracking-tighter mix-blend-multiply">
-                STATISTIK
-            </h2>
+            <div className="absolute inset-0 bg-transparent flex flex-col items-center justify-center opacity-[0.06] select-none pointer-events-none">
+                <h2 className="text-[35vw] font-black text-eng-white uppercase leading-[0.8] tracking-tighter">DATA</h2>
+                <h2 className="text-[35vw] font-black text-eng-red uppercase leading-[0.8] tracking-tighter">GLORY</h2>
+            </div>
 
-            <div className="max-w-7xl mx-auto px-4 md:px-12 relative z-10 grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10 flex flex-col gap-40 w-full pt-20">
                 {Data.map((stat, i) => (
-                    <div key={i} className="flex flex-col items-center justify-center p-8 border-[6px] border-de-black bg-de-white shadow-[10px_10px_0px_0px_#050505] hover:shadow-none hover:translate-x-2 hover:translate-y-2 transition-all duration-300">
-                        <span
-                            className="stat-num text-8xl md:text-9xl font-black text-de-black tracking-tighter"
-                            data-target={stat.val}
-                        >
-                            0
-                        </span>
-                        <span className="text-de-black font-bold uppercase tracking-widest text-center mt-4 border-t-4 border-de-red w-full pt-4">
+                    <div key={i} className="flex justify-between items-end border-b-2 border-eng-white/20 pb-6 w-[80%] mx-auto mix-blend-overlay hover-ghost pointer-events-auto">
+
+                        <span className="text-3xl md:text-5xl lg:text-7xl font-light uppercase tracking-[0.5em] text-eng-white pb-4 w-1/2">
                             {stat.label}
                         </span>
+
+                        <div className="flex-1 text-right">
+                            <span
+                                className="stat-num text-8xl md:text-[18vw] font-black text-eng-red tracking-tighter leading-[0.75] glow-text-red select-none block text-right"
+                                data-target={stat.val}
+                            >
+                                0
+                            </span>
+                        </div>
                     </div>
                 ))}
             </div>
+
+            {/* Added a subtle glow behind stats */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-[1000px] max-h-[1000px] bg-eng-red/5 blur-[200px] rounded-full pointer-events-none -z-10" />
+
         </div>
     );
 }

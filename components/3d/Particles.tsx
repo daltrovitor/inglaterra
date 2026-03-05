@@ -73,10 +73,10 @@ export function EnergyParticles({ count = 2000 }) {
                     />
                 </bufferGeometry>
                 <pointsMaterial
-                    size={0.12}
-                    color="#DD0000"
+                    size={0.1}
+                    color="#C9A94E"
                     transparent
-                    opacity={0.5}
+                    opacity={0.35}
                     sizeAttenuation
                     blending={THREE.AdditiveBlending}
                 />

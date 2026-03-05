@@ -7,35 +7,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const timelineEvents = [
-    {
-        year: "1954",
-        title: "O MILAGRE DE BERNA",
-        desc: "A Alemanha Ocidental derrota a invencível Hungria por 3-2 em uma das maiores zebras da história das Copas.",
-        color: "bg-de-white",
-        textCol: "text-de-black",
-    },
-    {
-        year: "1974",
-        title: "O FUTEBOL TOTAL VENCIDO",
-        desc: "Em casa, a equipe liderada por Beckenbauer para o Carrossel Holandês de Cruyff.",
-        color: "bg-de-red",
-        textCol: "text-de-white",
-    },
-    {
-        year: "1990",
-        title: "A REVANCHE DE ITÁLIA 90",
-        desc: "Sob o comando de Beckenbauer como técnico, a Alemanha unificada vinga a final de 86 contra a Argentina.",
-        color: "bg-de-gold",
-        textCol: "text-de-black",
-    },
-    {
-        year: "2014",
-        title: "MINEIRAZO & O TETRA",
-        desc: "O lendário 7-1 no Brasil, culminando no gol de Götze no Maracanã para selar a 4ª estrela.",
-        color: "bg-de-black",
-        textCol: "text-de-white",
-        border: "border-4 border-de-white",
-    },
+    { year: "1872", title: "O PIONEIRISMO", desc: "A primeira partida internacional da história." },
+    { year: "1966", title: "A GLÓRIA", desc: "A taça é levantada em casa, em Wembley." },
+    { year: "1996", title: "O RETORNO", desc: "A Eurocopa onde o futebol voltou para casa." },
+    { year: "Eterno", title: "THE LIONS", desc: "Uma paixão que transcende gerações." },
 ];
 
 export default function History() {
@@ -43,21 +18,22 @@ export default function History() {
 
     useEffect(() => {
         const ctx = gsap.context(() => {
-            const cards = gsap.utils.toArray(".history-card");
-            cards.forEach((card: any, i) => {
+            const lines = gsap.utils.toArray(".history-line");
+            lines.forEach((line: any, i) => {
                 gsap.fromTo(
-                    card,
-                    { opacity: 0, scale: 0.9, y: 50 },
+                    line,
+                    { opacity: 0, x: i % 2 === 0 ? -150 : 150, rotationX: 25 },
                     {
                         opacity: 1,
-                        scale: 1,
-                        y: 0,
-                        duration: 0.8,
-                        ease: "expo.out",
+                        x: 0,
+                        rotationX: 0,
+                        duration: 1.5,
+                        ease: "power2.out",
                         scrollTrigger: {
-                            trigger: card,
+                            trigger: line,
                             start: "top 85%",
-                            toggleActions: "play none none reverse",
+                            end: "top 40%",
+                            scrub: 1.5,
                         },
                     }
                 );
@@ -67,34 +43,32 @@ export default function History() {
     }, []);
 
     return (
-        <div ref={containerRef} className="w-full max-w-7xl mx-auto px-4 md:px-12 py-32 z-20 pointer-events-auto">
-            <div className="mb-20">
-                <h2 className="text-5xl md:text-8xl font-black uppercase tracking-tighter text-de-white inline-block bg-de-red p-4 border-4 border-de-white hard-shadow transform -rotate-2">
-                    A HISTÓRIA
-                </h2>
-                <div className="w-full h-4 bg-de-gold mt-6 border-y-4 border-de-black" />
+        <div ref={containerRef} className="w-full mx-auto px-6 py-64 z-20 pointer-events-none mix-blend-difference-text">
+
+            <div className="flex justify-center mb-40 mix-blend-overlay">
+                <span className="text-eng-white text-2xl md:text-3xl font-light tracking-[0.5em] uppercase border-b border-eng-white/20 pb-4 text-center">
+                    História Escrita em Ouro
+                </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="flex flex-col gap-32 max-w-7xl mx-auto">
                 {timelineEvents.map((ev, i) => (
                     <div
                         key={ev.year}
-                        className={`history-card p-8 flex flex-col justify-between h-[400px] hover:-translate-y-4 transition-transform duration-300 shadow-2xl ${ev.color} ${ev.textCol} ${ev.border || "border-4 border-transparent"}`}
-                        style={{
-                            boxShadow: i % 2 === 0 ? "10px 10px 0px #FFCE00" : "10px 10px 0px #E2001A"
-                        }}
+                        className={`history-line flex flex-col w-full ${i % 2 === 0 ? "items-start text-left" : "items-end text-right"} pointer-events-auto cursor-default`}
                     >
-                        <div>
-                            <span className="text-7xl font-black opacity-80 uppercase leading-none block border-b-4 border-current pb-4 mb-4">
-                                {ev.year}
-                            </span>
-                            <h3 className="text-2xl font-bold uppercase mb-4 leading-tight">
+                        <h2 className="text-[15vw] md:text-[12vw] font-black leading-[0.75] uppercase tracking-tighter text-outline-massive hover-ghost select-none">
+                            {ev.year}
+                        </h2>
+
+                        <div className={`flex flex-col ${i % 2 === 0 ? "items-start" : "items-end"} mt-8 mix-blend-screen max-w-2xl`}>
+                            <h3 className="text-4xl md:text-7xl font-black uppercase text-eng-red tracking-tight glow-text-red">
                                 {ev.title}
                             </h3>
+                            <p className="text-xl md:text-2xl text-eng-white/80 font-light mt-4">
+                                {ev.desc}
+                            </p>
                         </div>
-                        <p className="font-medium text-lg border-l-4 pl-4 border-current">
-                            {ev.desc}
-                        </p>
                     </div>
                 ))}
             </div>

@@ -59,7 +59,7 @@ export function Loader({
         if (!containerRef.current) return;
         gsap.to(containerRef.current, {
             y: "-100%",
-            duration: 1.2,
+            duration: 1.4,
             ease: "expo.inOut",
             onComplete: () => setIsFinished(true)
         });
@@ -69,45 +69,79 @@ export function Loader({
     if (isFinished && isReplaying) return null;
 
     return (
-        <div ref={containerRef} className="fixed inset-0 z-[100] bg-de-black flex flex-col justify-between overflow-hidden brutalist-border">
-            {/* Top Bar */}
-            <div className="w-full flex h-8">
-                <div className="h-full w-1/3 bg-de-black" />
-                <div className="h-full w-1/3 bg-de-red" />
-                <div className="h-full w-1/3 bg-de-gold" />
-            </div>
+        <div ref={containerRef} className="fixed inset-0 z-[100] bg-eng-navy flex flex-col justify-between overflow-hidden">
 
+            {/* Decorative top line */}
+            <div className="w-full h-[2px] bg-gradient-to-r from-transparent via-eng-gold to-transparent" />
+
+            {/* Center Content */}
             <div className="relative z-10 flex flex-col items-center justify-center flex-1 px-8">
-                <div className="border-[12px] border-de-white p-12 bg-de-red hard-shadow-gold rotate-2 hover:rotate-0 transition-transform duration-500">
-                    <h1 className="text-de-white text-6xl md:text-9xl font-black tracking-tighter uppercase leading-none">
-                        DFB
-                    </h1>
+
+                {/* Three Lions Crest Text */}
+                <div className="relative">
+                    {/* Glow behind */}
+                    <div className="absolute inset-0 blur-[60px] bg-eng-gold/10 rounded-full scale-150" />
+
+                    <div className="relative glass border-glow-gold rounded-2xl p-10 md:p-16">
+                        <div className="flex items-center gap-6 mb-6">
+                            <div className="w-12 h-[1px] bg-gradient-to-r from-transparent to-eng-gold" />
+                            <span className="text-eng-gold text-sm font-medium tracking-[0.4em] uppercase">The Football Association</span>
+                            <div className="w-12 h-[1px] bg-gradient-to-l from-transparent to-eng-gold" />
+                        </div>
+
+                        <h1 className="text-eng-white text-6xl md:text-9xl font-black tracking-tighter uppercase leading-none text-center">
+                            <span className="text-shimmer">THREE</span>
+                            <br />
+                            <span className="text-eng-red">LIONS</span>
+                        </h1>
+
+                        <div className="flex items-center gap-4 mt-6 justify-center">
+                            <div className="w-8 h-8 rounded-full border border-eng-gold/30 flex items-center justify-center">
+                                <div className="w-2 h-2 rounded-full bg-eng-gold animate-pulse" />
+                            </div>
+                            <span className="text-eng-silver text-xs tracking-[0.3em] uppercase">Est. 1863</span>
+                            <div className="w-8 h-8 rounded-full border border-eng-gold/30 flex items-center justify-center">
+                                <div className="w-2 h-2 rounded-full bg-eng-red animate-pulse" />
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <div className="mt-20 w-full max-w-2xl border-4 border-de-white p-4 bg-de-dark flex flex-col gap-4">
-                    <div className="flex justify-between text-de-white text-xl md:text-2xl font-black uppercase">
-                        <span>{isReplaying ? "INITIALISIERUNG..." : "SYSTEM START..."}</span>
-                        <span>{Math.round(displayProgress)}%</span>
+                {/* Progress */}
+                <div className="mt-16 w-full max-w-lg">
+                    <div className="flex justify-between text-eng-silver text-sm font-medium uppercase tracking-widest mb-3">
+                        <span className="flex items-center gap-2">
+                            <span className="w-1.5 h-1.5 rounded-full bg-eng-gold animate-pulse" />
+                            {isReplaying ? "Replay..." : "Loading experience"}
+                        </span>
+                        <span className="text-eng-gold font-bold">{Math.round(displayProgress)}%</span>
                     </div>
 
-                    <div className="h-8 w-full border-2 border-de-white bg-de-black p-1">
+                    <div className="h-[3px] w-full bg-eng-midnight rounded-full overflow-hidden">
                         <div
-                            className="h-full bg-de-gold transition-all duration-[50ms] ease-linear"
-                            style={{ width: `${displayProgress}%` }}
+                            className="h-full rounded-full transition-all duration-[50ms] ease-linear"
+                            style={{
+                                width: `${displayProgress}%`,
+                                background: `linear-gradient(90deg, #CF081F, #C9A94E)`,
+                            }}
                         />
                     </div>
                 </div>
             </div>
 
             {/* Bottom Bar */}
-            <div className="w-full border-t-8 border-de-white flex flex-col md:flex-row justify-between items-center bg-de-black p-6 py-4 px-12">
-                <p className="text-de-white text-xl font-bold uppercase tracking-widest">
-                    DIE MANNSCHAFT
+            <div className="w-full flex justify-between items-center px-8 md:px-12 py-4 border-t border-eng-gold/10">
+                <p className="text-eng-silver/50 text-xs font-medium uppercase tracking-[0.3em]">
+                    England Football
                 </p>
-                <div className="flex gap-4">
-                    <div className="w-8 h-8 bg-de-red border-2 border-de-white" />
-                    <div className="w-8 h-8 bg-de-gold border-2 border-de-white animate-pulse" />
+                <div className="flex gap-2 items-center">
+                    <div className="w-3 h-3 rounded-full bg-eng-white/80" />
+                    <div className="w-3 h-3 rounded-full bg-eng-red" />
+                    <div className="w-3 h-3 rounded-full bg-eng-navy border border-eng-white/20" />
                 </div>
+                <p className="text-eng-silver/50 text-xs font-medium uppercase tracking-[0.3em]">
+                    Wembley
+                </p>
             </div>
         </div>
     );

@@ -42,13 +42,13 @@ export default function Home() {
     sections.forEach((section: any) => {
       gsap.from(section, {
         opacity: 0,
-        filter: "blur(12px)",
-        y: 30,
-        duration: 2,
-        ease: "power2.out",
+        filter: "blur(8px)",
+        y: 40,
+        duration: 1.8,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: section,
-          start: "top 80%",
+          start: "top 85%",
           toggleActions: "play none none reverse",
         }
       });
@@ -56,7 +56,7 @@ export default function Home() {
   }, [isLoaded]);
 
   return (
-    <main className={`relative min-h-screen font-sans text-de-white bg-de-black selection:bg-de-gold selection:text-de-black ${!isLoaded ? "overflow-hidden h-screen" : ""}`}>
+    <main className={`relative min-h-screen font-sans text-eng-white bg-eng-navy ${!isLoaded ? "overflow-hidden h-screen" : ""}`}>
       {/* Film grain overlay */}
       <div className="noise-bg" />
       {/* Subtle scanline overlay */}
@@ -77,17 +77,17 @@ export default function Home() {
           </section>
 
           {/* HISTORY */}
-          <section className="relative bg-transparent cinematic-section mt-32">
+          <section className="relative bg-transparent cinematic-section mt-24">
             <History />
           </section>
 
           {/* PLAYERS */}
-          <section className="relative bg-transparent cinematic-section mt-32">
+          <section className="relative bg-transparent cinematic-section mt-24">
             <Players />
           </section>
 
           {/* STATISTICS */}
-          <section className="relative bg-transparent cinematic-section mt-32">
+          <section className="relative bg-transparent cinematic-section mt-24">
             <Statistics />
           </section>
 

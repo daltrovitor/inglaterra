@@ -4,12 +4,16 @@ import "./globals.css";
 
 const outfit = Outfit({
   subsets: ["latin"],
-  variable: "--font-germany",
+  variable: "--font-england",
 });
 
 export const metadata: Metadata = {
-  title: "Die Mannschaft | Seleção da Alemanha",
-  description: "Experiência cinematográfica 3D imersiva celebrando a força, precisão e legado da seleção alemã de futebol.",
+  title: "Three Lions | Seleção da Inglaterra",
+  description: "Experiência cinematográfica 3D imersiva celebrando a tradição, paixão e legado da seleção inglesa de futebol.",
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+  },
 };
 
 export default function RootLayout({
@@ -19,8 +23,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <link rel="shortcut icon" href="/logo.ico" type="image/x-icon" />
-      <body className={`${outfit.variable} antialiased selection:bg-de-red selection:text-de-white`}>
+      <body className={`${outfit.variable} antialiased`}>
         {children}
       </body>
     </html>

@@ -7,10 +7,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const Roster = [
-    { pId: "1", name: "Kroos", num: "8", role: "Maestro Midfield" },
-    { pId: "2", name: "Müller", num: "13", role: "Raumdeuter" },
-    { pId: "3", name: "Neuer", num: "1", role: "Sweeper Keeper" },
-    { pId: "4", name: "Musiala", num: "10", role: "Creative Dribbler" },
+    { name: "BOBBY CHARLTON", num: "9", role: "Meio-campista Lendário", years: "1958-1970" },
+    { name: "BOBBY MOORE", num: "6", role: "Capitão do Título Mundial", years: "1962-1973" },
+    { name: "WAYNE ROONEY", num: "10", role: "Artilheiro Incansável", years: "2003-2018" },
+    { name: "HARRY KANE", num: "9", role: "Máquina de Gols", years: "2015-Presente" },
+    { name: "DAVID BECKHAM", num: "7", role: "Mestre das Bolas Paradas", years: "1996-2009" },
 ];
 
 export default function Players() {
@@ -18,68 +19,88 @@ export default function Players() {
 
     useEffect(() => {
         const ctx = gsap.context(() => {
-            const pCards = gsap.utils.toArray(".player-block");
-            gsap.fromTo(pCards, {
-                opacity: 0,
-                x: (index) => index % 2 === 0 ? -100 : 100,
-                rotationY: -45,
-            }, {
-                opacity: 1,
-                x: 0,
-                rotationY: 0,
-                duration: 1,
-                stagger: 0.2,
-                ease: "power3.out",
-                scrollTrigger: {
-                    trigger: ".players-grid",
-                    start: "top 80%",
-                }
+            const players = gsap.utils.toArray(".player-card");
+            players.forEach((player: any, i) => {
+                gsap.fromTo(
+                    player,
+                    { opacity: 0, scale: 0.8, y: 100 },
+                    {
+                        opacity: 1,
+                        scale: 1,
+                        y: 0,
+                        duration: 1.5,
+                        ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: player,
+                            start: "top 85%",
+                            end: "top 40%",
+                            scrub: 1,
+                        },
+                    }
+                );
             });
+
+            // Subtle floating animation for the cards
+            players.forEach((player: any, i) => {
+                gsap.to(player, {
+                    y: "+=15",
+                    duration: 2 + Math.random() * 2,
+                    yoyo: true,
+                    repeat: -1,
+                    ease: "sine.inOut",
+                    delay: Math.random() * 2
+                });
+            });
+
         }, containerRef);
         return () => ctx.revert();
     }, []);
 
     return (
-        <div ref={containerRef} className="w-full max-w-7xl mx-auto px-4 md:px-12 py-32 pointer-events-auto">
-            <div className="flex flex-col md:flex-row items-end justify-between mb-16 border-b-8 border-de-red pb-8">
-                <h2 className="text-7xl md:text-9xl font-black uppercase text-de-white tracking-tighter">
-                    LENDAS
-                </h2>
-                <span className="bg-de-gold text-de-black font-black text-2xl uppercase px-4 py-2 mt-4 md:mt-0">
-                    OS DEUSES DA MÁQUINA
-                </span>
+        <div ref={containerRef} className="w-full max-w-7xl mx-auto py-56 px-6 pointer-events-none relative z-20">
+
+            <div className="flex flex-col items-center justify-center mb-32 mix-blend-overlay">
+                <span className="text-eng-white text-3xl font-light tracking-[0.8em] uppercase mb-4 text-center">Eternos Leões</span>
+                <div className="w-32 h-[1px] bg-gradient-to-r from-transparent via-eng-gold to-transparent" />
             </div>
 
-            <div className="players-grid grid grid-cols-1 md:grid-cols-2 gap-12">
-                {Roster.map((player) => (
-                    <div key={player.pId} className="player-block relative bg-de-black border-[6px] border-de-white p-8 group overflow-hidden hard-shadow hover:translate-x-2 transition-transform duration-300">
-                        {/* Background number cutout */}
-                        <span className="absolute -bottom-10 -right-10 text-[250px] font-black text-de-white opacity-5 pointer-events-none z-0 transform group-hover:scale-110 transition-transform duration-700">
-                            {player.num}
-                        </span>
+            <div className="flex flex-col gap-24">
+                {Roster.map((player, idx) => (
+                    <div
+                        key={idx}
+                        className={`player-card flex flex-col md:flex-row items-center gap-8 md:gap-16 w-full pointer-events-auto hover-ghost bg-[#040B16]/30 backdrop-blur-sm p-8 md:p-12 rounded-3xl border border-eng-white/5 hover:border-eng-gold/30 hover:bg-[#040B16]/50 transition-colors duration-500
+                        ${idx % 2 !== 0 ? "md:flex-row-reverse text-right" : "text-left"}`}
+                    >
+                        {/* Number Display */}
+                        <div className="relative flex-shrink-0 flex items-center justify-center w-32 h-32 md:w-48 md:h-48 rounded-full border border-eng-white/10 overflow-hidden group">
+                            <div className="absolute inset-0 bg-eng-red/10 group-hover:bg-eng-red/20 transition-colors duration-500" />
+                            <span className="text-6xl md:text-8xl font-black italic uppercase text-eng-red glow-text-red mix-blend-screen -skew-x-12 group-hover:scale-110 transition-transform duration-500">
+                                {player.num}
+                            </span>
+                        </div>
 
-                        <div className="relative z-10 flex flex-col justify-between h-full min-h-[250px]">
-                            <div className="flex justify-between items-start">
-                                <span className="text-8xl font-black text-outline uppercase group-hover:text-de-red transition-colors duration-300">
-                                    {player.num}
-                                </span>
-                                <div className="w-3/4 h-[4px] bg-de-white group-hover:bg-de-gold transition-colors duration-300 mt-10" />
-                            </div>
+                        {/* Info Display */}
+                        <div className={`flex flex-col flex-1 ${idx % 2 !== 0 ? "items-end" : "items-start"}`}>
+                            <span className="text-eng-gold font-light tracking-[0.4em] uppercase text-sm md:text-base mb-2 px-4 py-1 border border-eng-gold/20 rounded-full bg-eng-gold/5">
+                                {player.years}
+                            </span>
 
-                            <div className="mt-8">
-                                <h3 className="text-5xl md:text-7xl font-black text-de-white uppercase tracking-tighter">
-                                    {player.name}
-                                </h3>
-                                <p className="inline-block bg-de-red text-de-white px-2 mt-2 font-bold uppercase tracking-widest text-lg">
+                            <h3 className="text-4xl md:text-6xl lg:text-[5vw] font-black leading-[0.85] uppercase tracking-tighter text-eng-white mix-blend-difference-text mb-4">
+                                {player.name}
+                            </h3>
+
+                            <div className="flex items-center gap-4 opacity-70 w-full">
+                                {idx % 2 !== 0 && <div className="h-[1px] flex-1 bg-gradient-to-l from-eng-white/30 to-transparent" />}
+                                <p className="text-lg md:text-2xl text-eng-white/90 font-light tracking-wide italic">
                                     {player.role}
                                 </p>
+                                {idx % 2 === 0 && <div className="h-[1px] flex-1 bg-gradient-to-r from-eng-white/30 to-transparent" />}
                             </div>
                         </div>
-                        {/* Top right corner cut effect using borders */}
-                        <div className="absolute top-0 right-0 w-16 h-16 bg-de-white transform rotate-45 translate-x-8 -translate-y-8 pointer-events-none group-hover:bg-de-gold transition-colors" />
                     </div>
                 ))}
             </div>
+
         </div>
     );
 }
